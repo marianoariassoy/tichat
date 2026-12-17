@@ -1,0 +1,34 @@
+/* red */
+.red {
+  padding-top: clamp(50px, 3.3vw, 63px);
+  padding-bottom: clamp(60px, 9.7vw, 186px);
+}
+.red .p {
+  margin-top: 2.4em;
+}
+.logos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 34px 20px;
+  margin: clamp(50px, 5.9vw, 113px) auto clamp(46px, 5vw, 96px);
+  padding-inline: 6%;
+  text-align: center;
+}
+.logos li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.logos span {
+  font-size: clamp(11.5px, 0.77vw, 14.8px);
+  text-transform: uppercase;
+}
+.logos img {
+  width: clamp(130px, calc(var(--w) * 0.0521vw), calc(var(--w) * 1px));
+  margin: auto;
+  transition: transform 0.5s var(--ease);
+}
+.logos li:hover img {
+  transform: scale(1.07);
+}

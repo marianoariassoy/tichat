@@ -1,0 +1,74 @@
+/* comunidades */
+.comu {
+  padding-top: clamp(10px, 2vw, 40px);
+  padding-bottom: clamp(70px, 10vw, 195px);
+}
+.net {
+  width: 75%;
+  margin-left: 25.5%;
+  max-width: none;
+  overflow: visible;
+  touch-action: pan-y;
+}
+.net line {
+  stroke: #878787;
+  stroke-opacity: 0.25;
+  stroke-width: 2;
+  transition: stroke-dashoffset 1.1s ease;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.net circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 0.9s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.net.in-v line {
+  stroke-dashoffset: 0;
+}
+.net.in-v circle {
+  transform: none;
+}
+.comu-in {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-top: -9.2vw;
+}
+.comu-in > div {
+  flex: 0 1 45.2%;
+}
+.comu .p {
+  margin: 1.1em 0 clamp(30px, 4.8vw, 94px);
+}
+.stats {
+  display: flex;
+  flex: 0 1 49%;
+  margin-bottom: clamp(60px, 8.6vw, 165px);
+}
+.stats div {
+  flex: 1 1 auto;
+  text-align: center;
+  padding-inline: clamp(8px, 1.4vw, 28px);
+}
+.stats div + div {
+  border-left: 1px solid var(--azul);
+}
+.stats div:last-child {
+  padding-right: 0;
+}
+.stats dd {
+  font-weight: 600;
+  font-size: clamp(38px, 4.6vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stats dt {
+  font-weight: 500;
+  font-size: clamp(11.5px, 0.885vw, 17px);
+  margin-top: 0.5em;
+  white-space: nowrap;
+}

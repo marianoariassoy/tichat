@@ -1,0 +1,190 @@
+/* hero */
+.hero {
+  position: relative;
+  color: #fff;
+  background: #1d1d1b;
+  min-height: min(57.8vw, 1110px);
+  height: 100svh;
+  max-height: 1110px;
+  display: flex;
+  overflow: clip;
+  isolation: isolate;
+}
+@media (min-width: 900px) {
+  .hero {
+    min-height: 620px;
+  }
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#1d1d1b55, #1d1d1b22 30%, #1d1d1b3d 55%, #1d1d1bb0);
+}
+.hero-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.4s;
+  animation: ken 16s linear infinite alternate;
+}
+.hero-bg img.on {
+  opacity: 1;
+}
+@keyframes ken {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+.hero-in {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(24px, 3vw, 58px);
+  padding-top: 120px;
+}
+.hero-p {
+  max-width: 44.2em;
+  margin-top: 0.95em;
+  text-wrap: pretty;
+}
+.hero .eye:not(.bl) {
+  color: #a6ccbb;
+}
+.hero .btn {
+  margin-top: clamp(18px, 1.7vw, 32px);
+}
+.hero h1 {
+  max-width: 18.2em;
+}
+.hero-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-top: clamp(20px, 2.1vw, 40px);
+}
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 29px);
+  flex: 0 1 1146px;
+}
+.thumbs button {
+  text-align: left;
+  display: grid;
+  grid-template-columns: 55.5% 1fr;
+  gap: 0 clamp(8px, 0.6vw, 11px);
+  font-size: clamp(10px, 0.625vw, 12px);
+  line-height: 1.15;
+  position: relative;
+  padding-top: clamp(12px, 1.35vw, 26px);
+}
+.thumbs button::before,
+.thumbs button::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: #fff;
+  opacity: 0.5;
+}
+.thumbs button::after {
+  opacity: 1;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 0;
+}
+.thumbs button.on::after {
+  animation: barra 7s linear forwards;
+}
+@keyframes barra {
+  to {
+    transform: scaleX(1);
+  }
+}
+.thumbs img {
+  width: 100%;
+  aspect-ratio: 200/115;
+  object-fit: cover;
+  border-radius: clamp(9px, 0.9vw, 17px);
+  transition:
+    transform 0.6s var(--ease),
+    filter 0.4s;
+  filter: brightness(0.75);
+}
+.thumbs .on img,
+.thumbs button:hover img {
+  filter: none;
+}
+.thumbs button:hover img {
+  transform: translateY(-4px);
+}
+.thumbs span {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.thumbs small {
+  font-size: 1em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.tag {
+  position: relative;
+  font-weight: 500;
+  font-size: clamp(13px, 0.93vw, 18px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  padding: 0 0 26px 1.5em;
+  white-space: nowrap;
+}
+.tag .dots {
+  position: absolute;
+  left: 0;
+  top: -0.1em;
+  font-size: 0.85em;
+  gap: 0.3em;
+}
+.cambia > * {
+  animation: sube 0.9s var(--ease) backwards;
+}
+.cambia > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.cambia > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.cambia > :nth-child(4) {
+  animation-delay: 0.24s;
+}
+.pag .hero-in {
+  padding-bottom: clamp(60px, 5vw, 96px);
+}
+.hilo-hero {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40.2%;
+  z-index: -1;
+}
+.hero-d {
+  position: absolute;
+  right: 3.2%;
+  bottom: clamp(14px, 1.4vw, 28px);
+}
+.hero-d i:nth-child(1) {
+  background: var(--tierra);
+}

@@ -1,0 +1,149 @@
+/* contacto */
+.cont {
+  background: var(--azul);
+  color: #fff;
+  padding: clamp(70px, 9.6vw, 185px) 0 clamp(50px, 5.8vw, 112px);
+}
+.cont-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 54.7%);
+  gap: 40px;
+  padding-inline: calc(var(--g) + 2%);
+}
+.cont .dots {
+  margin: clamp(24px, 3.3vw, 62px) 0 clamp(24px, 3.6vw, 70px);
+}
+.cont .dots i:nth-child(3) {
+  background: #fff;
+}
+.datos,
+.redes {
+  font-size: clamp(16px, 1.25vw, 24px);
+}
+.datos p {
+  margin-bottom: 0.85em;
+}
+.datos a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100%/0 1px no-repeat;
+  transition: background-size 0.4s;
+}
+.datos a:hover {
+  background-size: 100% 1px;
+}
+.cont .redes {
+  margin-top: clamp(30px, 4.4vw, 85px);
+}
+.redes b {
+  font-weight: 700;
+}
+.redes span {
+  display: flex;
+  gap: 8px;
+  margin-left: -6px;
+}
+.redes a {
+  width: 56px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ease);
+}
+.redes a:hover {
+  transform: translateY(-4px) scale(1.08);
+}
+.redes svg {
+  height: 37px;
+  fill: #fff;
+}
+form {
+  display: grid;
+  gap: clamp(14px, 1.25vw, 24px);
+  justify-items: end;
+}
+label {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+label span {
+  position: absolute;
+  left: 1.3em;
+  top: 50%;
+  transform: translateY(-50%);
+  transform-origin: 0 50%;
+  transition: 0.3s var(--ease);
+  pointer-events: none;
+  font-size: clamp(16px, 1.25vw, 24px);
+}
+label.ta span {
+  top: 1.9em;
+}
+label input,
+label textarea {
+  width: 100%;
+  height: clamp(56px, 3.8vw, 73px);
+  border: 1px solid #fffc;
+  border-radius: 99px;
+  background: none;
+  color: #fff;
+  font: 400 clamp(16px, 1.15vw, 22px) var(--f);
+  padding: 0.9em 1.4em 0;
+  transition:
+    border-color 0.3s,
+    background 0.3s;
+}
+label textarea {
+  display: block;
+  height: clamp(180px, 15vw, 290px);
+  border-radius: clamp(26px, 2.2vw, 42px);
+  padding-top: 2.2em;
+  resize: vertical;
+}
+label:focus-within span,
+label:has(input:not(:placeholder-shown)) span {
+  transform: translateY(-125%) scale(0.62);
+  opacity: 0.85;
+}
+label.ta:focus-within span,
+label.ta:has(textarea:not(:placeholder-shown)) span {
+  transform: translateY(-125%) scale(0.62);
+}
+label input:focus,
+label textarea:focus {
+  outline: 0;
+  border-color: #fff;
+  background: #ffffff12;
+  box-shadow: 0 0 0 2px #fff6;
+}
+label .mal {
+  border-color: var(--tierra);
+  box-shadow: 0 0 0 1px var(--tierra);
+}
+.err {
+  justify-self: start;
+  color: #ffc1bb;
+  min-height: 1.3em;
+  font-weight: 500;
+}
+.listo {
+  align-self: center;
+  animation: sube 0.7s var(--ease);
+}
+.listo:focus {
+  outline: 0;
+}
+.listo p {
+  margin-top: 1em;
+  max-width: 34em;
+}
+.ops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.volver {
+  margin-top: 20px;
+  text-decoration: underline;
+  min-height: 44px;
+}

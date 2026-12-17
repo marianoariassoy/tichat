@@ -1,0 +1,159 @@
+/* Tichat · medidas tomadas del diseño a 1920 px */
+:root {
+  --azul: #2e4d5e;
+  --coral: #dc4e3e;
+  --coral2: #af3f30;
+  --tierra: #f46767;
+  --verde: #6c9a88;
+  --celeste: #9fb8c8;
+  --crema: #f2ebdd;
+  --marron: #4a3f39;
+  --rosa: #967d75;
+  --ladrillo: #bd5317;
+  --g: max(clamp(20px, 4.84vw, 93px), calc((100vw - 1734px) / 2));
+  --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+  --f: 'proxima-nova-wide', 'Proxima Nova Wide', var(--montserrat), sans-serif;
+  --fe: 'Eudoxus Sans', var(--jakarta), sans-serif;
+  --fd: 'DIN 2014 Narrow', var(--barlow), sans-serif;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--azul);
+  font: 400 clamp(15.5px, 1.094vw, 21px)/1.28 var(--f);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+p,
+h1,
+h2,
+h3,
+dl,
+dd,
+ol,
+ul,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ol,
+ul {
+  list-style: none;
+}
+:focus-visible {
+  outline: 3px solid var(--tierra);
+  outline-offset: 3px;
+}
+.in {
+  padding-inline: var(--g);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  z-index: 99;
+  background: #fff;
+  padding: 12px;
+}
+.skip:focus {
+  left: 8px;
+  top: 8px;
+}
+.t0 {
+  font-weight: 800;
+  font-size: clamp(38px, 4.75vw, 92px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.t1 {
+  font-weight: 800;
+  font-size: clamp(29px, 3.25vw, 63px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.t2 {
+  font-weight: 800;
+  font-size: clamp(25px, 2.55vw, 49px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.coral {
+  color: var(--tierra);
+}
+.verde {
+  color: var(--verde);
+}
+.eye {
+  font-size: clamp(11.5px, 0.78vw, 15px);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--verde);
+  margin-bottom: 1.1em;
+}
+.eye.bl {
+  color: #fff;
+}
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--azul);
+  margin: 0;
+  transform-origin: 0 50%;
+}
+@media (min-width: 900px) {
+  .p {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
+
+/* enlaces a secciones (#innovacion, #contacto…) */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+.in[id] {
+  scroll-margin-top: -40px;
+}
+#equipo {
+  scroll-margin-top: 0;
+}

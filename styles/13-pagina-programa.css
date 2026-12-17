@@ -1,0 +1,150 @@
+/* programa */
+.duo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 48.1vw);
+  gap: clamp(30px, 5vw, 98px);
+  align-items: center;
+  padding-left: var(--g);
+}
+.duo .ph {
+  aspect-ratio: 922/619;
+}
+.duo hr {
+  margin: clamp(18px, 1.9vw, 36px) 0 clamp(20px, 2.6vw, 50px);
+}
+.duo .p + .p {
+  margin-top: 1.25em;
+}
+.duo.a {
+  padding-top: clamp(50px, 6.9vw, 132px);
+}
+.duo.b {
+  padding: clamp(40px, 4.7vw, 90px) var(--g) 0;
+  grid-template-columns: minmax(0, 50.2vw) minmax(0, 1fr);
+  gap: clamp(30px, 3.4vw, 66px);
+}
+.duo.b .ph {
+  aspect-ratio: 962/648;
+}
+.duo.c {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 52.8vw);
+  padding-block: clamp(50px, 6vw, 116px) 54px;
+}
+.duo.c .ph {
+  aspect-ratio: 1013/516;
+}
+.modelo {
+  text-align: center;
+  padding-block: clamp(50px, 5.8vw, 112px) clamp(40px, 4vw, 78px);
+}
+.modelo hr {
+  margin: clamp(18px, 1.6vw, 30px) 0 clamp(20px, 2.2vw, 42px);
+}
+.modelo .p {
+  text-align: center;
+  text-wrap: balance;
+}
+.modelo .p + .p {
+  margin-top: 1.25em;
+}
+.foto-hilo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1920/1120;
+  max-height: 1300px;
+  width: 100%;
+}
+.foto-hilo img,
+.foto-hilo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 700px) {
+  .foto-hilo {
+    aspect-ratio: 1/1;
+  }
+}
+.como {
+  padding-block: clamp(56px, 7.2vw, 138px) 0;
+  text-align: center;
+}
+.pasos {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 2.6%;
+  margin-top: clamp(40px, 8vw, 154px);
+}
+.pasos::before,
+.pasos::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #1d1d1b55;
+}
+.pasos::after {
+  background: var(--azul);
+  height: 3px;
+  margin-top: -1px;
+  transform: scaleX(var(--p, 0.1));
+  transform-origin: 0 0;
+  transition: transform 0.9s var(--ease);
+}
+.pasos button {
+  position: relative;
+  z-index: 1;
+  width: clamp(54px, 7.25vw, 139px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--c);
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.6s var(--ease),
+    box-shadow 0.5s;
+}
+.pasos button svg {
+  width: 52%;
+  height: 52%;
+  fill: #fff;
+}
+.pasos button:hover {
+  transform: scale(1.06);
+}
+.pasos .on {
+  transform: scale(1.14) !important;
+  box-shadow:
+    0 0 0 clamp(5px, 0.6vw, 11px) #fff,
+    0 0 0 calc(clamp(5px, 0.6vw, 11px) + 2px) var(--c);
+}
+.paso-t {
+  min-height: clamp(120px, 10vw, 180px);
+  margin-top: clamp(40px, 6vw, 112px);
+  display: grid;
+  align-content: start;
+  justify-items: center;
+}
+.paso-t h3 {
+  font-weight: 700;
+  font-size: clamp(21px, 1.86vw, 36px);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  animation: sube 0.6s var(--ease);
+}
+.paso-t p {
+  font-size: clamp(16px, 1.2vw, 23px);
+  max-width: 29em;
+  margin-top: 0.9em;
+  text-wrap: balance;
+  animation: sube 0.6s 0.07s var(--ease) backwards;
+}
+.pp {
+  justify-content: center;
+  margin-top: 10px;
+}

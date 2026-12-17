@@ -1,0 +1,227 @@
+/* barra */
+.bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  color: #fff;
+  padding: clamp(18px, 3.1vw, 60px) var(--g) 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(12px, 1.3vw, 25px) 20px;
+}
+.logo svg {
+  width: clamp(96px, 7vw, 135px);
+  aspect-ratio: 134.59/36.06;
+  fill: currentColor;
+}
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0;
+  margin-right: -1em;
+}
+.nav a {
+  position: relative;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 1.15em clamp(0.8em, 1.02vw, 1.5em);
+  white-space: nowrap;
+  flex: none;
+  border-radius: 99px;
+  transition:
+    background 0.35s,
+    color 0.35s;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.55em;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: 0.4s var(--ease);
+}
+.nav a[aria-current] {
+  background: var(--coral);
+  color: #fff;
+}
+@media (hover: hover) {
+  .nav a:not([aria-current]):hover::after {
+    width: calc(100% - 2.6em);
+    left: 1.3em;
+  }
+}
+.buscar {
+  grid-column: 2;
+  justify-self: end;
+  width: clamp(170px, 13.4vw, 257px);
+  height: clamp(40px, 2.6vw, 50px);
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  text-align: left;
+  padding-left: 1.5em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+@media (hover: hover) {
+  .buscar:hover {
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+.burger {
+  display: none;
+  width: 48px;
+  height: 48px;
+  justify-self: end;
+  position: relative;
+}
+.burger i {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  top: 19px;
+  transition: 0.4s var(--ease);
+}
+.burger i + i {
+  top: 28px;
+}
+.menu-on .burger i {
+  top: 23px;
+  transform: rotate(45deg);
+}
+.menu-on .burger i + i {
+  transform: rotate(-45deg);
+}
+.bar.fija {
+  position: fixed;
+  background: var(--azul);
+  color: #fff !important;
+  padding-block: 8px;
+  grid-template-columns: auto 1fr auto;
+  transform: translateY(-105%);
+}
+.bar.fija.lista {
+  transition: transform 0.5s var(--ease);
+}
+.bar.fija.ve {
+  transform: none;
+  box-shadow: 0 8px 30px #1d1d1b22;
+}
+.bar.fija .buscar {
+  grid-column: auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Ccircle cx='8.500' cy='8.500' r='6'/%3E%3Cpath d='m13 13 5 5'/%3E%3C/svg%3E")
+    center/19px no-repeat;
+}
+.bar.fija .buscar:hover {
+  background-color: var(--coral);
+}
+.bar.fija .nav a[aria-current] {
+  background: var(--coral) !important;
+}
+.en-coop .bar {
+  color: var(--azul);
+}
+.en-coop .nav a[aria-current] {
+  background: var(--azul);
+}
+@media (max-width: 1439px) {
+  .bar.fija .nav {
+    margin-right: -0.5em;
+  }
+  .bar.fija .nav a {
+    letter-spacing: 0.06em;
+    padding-inline: 0.72em;
+  }
+}
+@media (max-width: 1299px) {
+  .nav,
+  .bar .buscar {
+    display: none;
+  }
+  .burger {
+    display: block;
+  }
+  .bar.fija {
+    grid-template-columns: auto 1fr;
+  }
+}
+.menu-on .bar {
+  z-index: 60;
+  color: #fff;
+  position: fixed;
+  background: none;
+  box-shadow: none;
+  transform: none !important;
+}
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--azul);
+  color: #fff;
+  padding: 100px var(--g) 30px;
+  overflow: auto;
+  animation: tapa 0.6s var(--ease);
+}
+@keyframes tapa {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.menu a {
+  display: block;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: clamp(23px, 6.6vw, 38px);
+  letter-spacing: -0.03em;
+  padding: 0.34em 0;
+  animation: sube 0.7s var(--ease) backwards;
+  animation-delay: calc(var(--i) * 45ms + 0.12s);
+}
+.menu .buscar {
+  margin-top: 20px;
+  width: 100%;
+  height: 50px;
+}
+.menu-h {
+  position: absolute;
+  right: -10%;
+  bottom: -4%;
+  width: 90%;
+  opacity: 0.35;
+  pointer-events: none;
+}
+.menu-h path {
+  stroke-dasharray: 1;
+  animation: hilo 2.2s 0.2s ease-out backwards;
+}
+@keyframes hilo {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sube {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
