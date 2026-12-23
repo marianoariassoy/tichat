@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { HERO } from '@/lib/datos';
-import { quieto, useDeslizar } from '@/lib/movimiento';
-import { Boton, Puntos } from '../Comunes';
-import Img from '../Img';
+import { useEffect, useState } from "react";
+import { HERO } from "@/lib/datos";
+import { quieto, useDeslizar } from "@/lib/movimiento";
+import { Boton, Puntos } from "../Comunes";
+import Img from "../Img";
 
 const PAUSA = 7000; // igual que la animación "barra" de styles/04-hero.css
 
@@ -19,7 +19,8 @@ export default function Hero() {
   useEffect(() => {
     if (quieto()) return;
     const id = setInterval(() => {
-      if (!document.hidden && scrollY < innerHeight) setI((v) => (v + 1) % HERO.length);
+      if (!document.hidden && scrollY < innerHeight)
+        setI((v) => (v + 1) % HERO.length);
     }, PAUSA);
     return () => clearInterval(id);
   }, [i]);
@@ -29,7 +30,13 @@ export default function Hero() {
     <section className="hero" aria-roledescription="carrusel" {...dedos}>
       <div className="hero-bg">
         {HERO.map((h, k) => (
-          <Img key={h.n} foto={h.foto} sizes="100vw" className={k === i ? 'on' : undefined} inmediata={k === 0} />
+          <Img
+            key={h.n}
+            foto={h.foto}
+            sizes="100vw"
+            className={k === i ? "on" : undefined}
+            inmediata={k === 0}
+          />
         ))}
       </div>
       <div className="in hero-in">
@@ -46,18 +53,22 @@ export default function Hero() {
             {HERO.map((h, k) => (
               <button
                 key={h.n}
-                className={k === i ? 'on' : undefined}
+                className={k === i ? "on" : undefined}
                 aria-label={`${h.sec}: ${h.corto}`}
                 onClick={() => setI(k)}
               >
-                <Img foto={h.mini} sizes="(max-width: 899px) 33vw, 12vw" inmediata="baja" />
+                <Img
+                  foto={h.mini}
+                  sizes="(max-width: 899px) 33vw, 12vw"
+                  inmediata="baja"
+                />
                 <span>
                   <small>
                     {h.n}
                     <br />
                     {h.sec}
                   </small>
-                  <em style={{ fontStyle: 'normal' }}>{h.corto}</em>
+                  <em style={{ fontStyle: "normal" }}>{h.corto}</em>
                 </span>
               </button>
             ))}

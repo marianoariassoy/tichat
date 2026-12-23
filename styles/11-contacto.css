@@ -18,7 +18,7 @@
 }
 .datos,
 .redes {
-  font-size: clamp(16px, 1.25vw, 24px);
+  /* font-size: clamp(16px, 1.25vw, 24px); */
 }
 .datos p {
   margin-bottom: 0.85em;
@@ -43,8 +43,7 @@
   margin-left: -6px;
 }
 .redes a {
-  width: 56px;
-  height: 52px;
+  height: 20px;
   display: grid;
   place-items: center;
   transition: transform 0.4s var(--ease);
@@ -53,7 +52,7 @@
   transform: translateY(-4px) scale(1.08);
 }
 .redes svg {
-  height: 37px;
+  height: 30px;
   fill: #fff;
 }
 form {

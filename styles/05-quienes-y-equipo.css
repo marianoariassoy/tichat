@@ -68,7 +68,7 @@
 }
 .team::before,
 .team::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 8px;
   top: -2.4em;
@@ -90,7 +90,8 @@
   display: block;
   width: 100%;
   text-align: left;
-  padding: clamp(16px, 1.6vw, 30px) 0 clamp(16px, 1.4vw, 27px) clamp(14px, 1.35vw, 26px);
+  padding: clamp(16px, 1.6vw, 30px) 0 clamp(16px, 1.4vw, 27px)
+    clamp(14px, 1.35vw, 26px);
   border-bottom: 1px solid #2e4d5e88;
   opacity: 0.62;
   transition:
@@ -103,12 +104,15 @@
 .team b {
   display: block;
   font-weight: 800;
-  font-size: clamp(23px, 2.42vw, 46px);
+  /* font-size: clamp(23px, 2.42vw, 46px);
+   */
+  font-size: 1.5rem;
   letter-spacing: -0.03em;
   line-height: 1.15;
 }
 .team span {
-  font-size: clamp(15px, 1.25vw, 24px);
+  /* font-size: clamp(15px, 1.25vw, 24px); */
+  font-size: 1rem;
 }
 .team b,
 .team span {

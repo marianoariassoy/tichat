@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useRef } from 'react';
-import { useVisible } from '@/lib/movimiento';
-import { HILO_A } from '@/lib/trazos';
+import { useRef } from "react";
+import { useVisible } from "@/lib/movimiento";
+import { HILO_A } from "@/lib/trazos";
 
 /** Hilo blanco que se dibuja solo al abrir la página. */
 export default function HiloHero() {
@@ -11,13 +11,19 @@ export default function HiloHero() {
   return (
     <svg
       ref={ref}
-      className={`hilo-hero ${v ? 'in-v' : ''}`}
+      className={`hilo-hero ${v ? "in-v" : ""}`}
       viewBox="0 0 772 202"
       preserveAspectRatio="xMaxYMax meet"
       aria-hidden="true"
     >
       <g transform="translate(86 -911.6) scale(.914 1.08)">
-        <path pathLength={1} fill="none" stroke="#fff" strokeWidth="23" d={HILO_A} />
+        <path
+          pathLength={1}
+          fill="none"
+          stroke="#fff"
+          strokeWidth="23"
+          d={HILO_A}
+        />
       </g>
     </svg>
   );

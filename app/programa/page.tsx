@@ -1,15 +1,24 @@
-import type { Metadata } from 'next';
-import { Puntos } from '@/components/Comunes';
-import Img from '@/components/Img';
-import { Aparece, Foto, Linea, Titulo, Trazo } from '@/components/Movimiento';
-import HiloHero from '@/components/programa/HiloHero';
-import Pasos from '@/components/programa/Pasos';
-import { PROGRAMA } from '@/lib/textos';
-import { HILO_A, HILO_B } from '@/lib/trazos';
+import type { Metadata } from "next";
+import { Puntos } from "@/components/Comunes";
+import Img from "@/components/Img";
+import { Aparece, Foto, Linea, Titulo, Trazo } from "@/components/Movimiento";
+import HiloHero from "@/components/programa/HiloHero";
+import Pasos from "@/components/programa/Pasos";
+import { PROGRAMA } from "@/lib/textos";
+import { HILO_A, HILO_B } from "@/lib/trazos";
 
-export const metadata: Metadata = { title: 'El programa', description: PROGRAMA.p[0] };
+export const metadata: Metadata = {
+  title: "El programa",
+  description: PROGRAMA.p[0],
+};
 
-const Parrafos = ({ p, className = 'p' }: { p: string[]; className?: string }) =>
+const Parrafos = ({
+  p,
+  className = "p",
+}: {
+  p: string[];
+  className?: string;
+}) =>
   p.map((t) => (
     <Aparece as="p" className={className} key={t}>
       {t}
@@ -52,13 +61,21 @@ export default function Programa() {
 
       <div className="foto-hilo">
         {/* recorte de mujer-monte.webp que coincide con el dibujo del hilo */}
-        <Img foto="mujer-monte" archivo="hilo" sizes="(max-width: 700px) 170vw, 100vw" />
-        <svg viewBox="0 0 1920 1120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <Img
+          foto="mujer-monte"
+          archivo="hilo"
+          sizes="(max-width: 700px) 170vw, 100vw"
+        />
+        <svg
+          viewBox="0 0 1920 1120"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
           <g fill="none" stroke="#fff">
             <g clipPath="url(#corteA)">
-              <Trazo d={HILO_A} desde={0.85} hasta={0.6} strokeWidth={22.4} />
+              <Trazo d={HILO_A} desde={0.2} hasta={0.2} strokeWidth={22.4} />
             </g>
-            <Trazo d={HILO_B} desde={0.5} hasta={0.2} strokeWidth={20} />
+            <Trazo d={HILO_B} desde={0.2} hasta={0.2} strokeWidth={20} />
           </g>
         </svg>
       </div>

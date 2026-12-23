@@ -61,7 +61,8 @@
 }
 .stats dd {
   font-weight: 600;
-  font-size: clamp(38px, 4.6vw, 88px);
+  /* font-size: clamp(38px, 4.6vw, 88px); */
+  font-size: 3.5rem;
   line-height: 1;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;

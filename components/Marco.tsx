@@ -89,7 +89,7 @@ export default function Marco({ children }: { children: ReactNode }) {
           {enlaces}
         </nav>
         <button className="buscar" aria-label="Buscar" onClick={buscar}>
-          <span className="text-xs font-medium">Buscar</span>
+          <span className="font-medium">Buscar</span>
         </button>
         <button
           className="burger"
@@ -127,16 +127,13 @@ export default function Marco({ children }: { children: ReactNode }) {
         <div className="in">
           <div className="pie-a">
             <Logo />
-            <button className="buscar" onClick={buscar}>
-              Buscar
-            </button>
           </div>
           <div className="pie-b">
             <nav aria-label="Pie de página">{enlaces}</nav>
-            <div className="redes">
+            {/* <div className="redes">
               <b>Nuestras Redes</b>
               <Redes />
-            </div>
+            </div> */}
           </div>
         </div>
       </footer>

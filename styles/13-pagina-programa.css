@@ -75,12 +75,12 @@
   position: relative;
   display: flex;
   justify-content: space-between;
-  padding-inline: 2.6%;
+  padding-inline: 2%;
   margin-top: clamp(40px, 8vw, 154px);
 }
 .pasos::before,
 .pasos::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   right: 0;
@@ -99,7 +99,8 @@
 .pasos button {
   position: relative;
   z-index: 1;
-  width: clamp(54px, 7.25vw, 139px);
+  /* width: clamp(54px, 7.25vw, 139px); */
+  width: 5rem;
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--c);
@@ -132,13 +133,15 @@
 }
 .paso-t h3 {
   font-weight: 700;
-  font-size: clamp(21px, 1.86vw, 36px);
+  /* font-size: clamp(21px, 1.86vw, 36px); */
+  font-size: 1.3rem;
   letter-spacing: -0.02em;
   line-height: 1.15;
   animation: sube 0.6s var(--ease);
 }
 .paso-t p {
-  font-size: clamp(16px, 1.2vw, 23px);
+  /* font-size: clamp(16px, 1.2vw, 23px); */
+  font-size: 1rem;
   max-width: 29em;
   margin-top: 0.9em;
   text-wrap: balance;

@@ -12,9 +12,9 @@
   --ladrillo: #bd5317;
   --g: max(clamp(20px, 4.84vw, 93px), calc((100vw - 1734px) / 2));
   --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
-  --f: 'proxima-nova-wide', 'Proxima Nova Wide', var(--montserrat), sans-serif;
-  --fe: 'Eudoxus Sans', var(--jakarta), sans-serif;
-  --fd: 'DIN 2014 Narrow', var(--barlow), sans-serif;
+  --f: "proxima-nova-wide", "Proxima Nova Wide", var(--montserrat), sans-serif;
+  --fe: "Eudoxus Sans", var(--jakarta), sans-serif;
+  --fd: "DIN 2014 Narrow", var(--barlow), sans-serif;
   color-scheme: light;
 }
 * {
@@ -103,14 +103,16 @@ ul {
 }
 .t1 {
   font-weight: 800;
-  font-size: clamp(29px, 3.25vw, 63px);
+  /* font-size: clamp(20px, 3.25vw, 50px); */
+  font-size: 2.5rem;
   line-height: 0.96;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 .t2 {
   font-weight: 800;
-  font-size: clamp(25px, 2.55vw, 49px);
+  /* font-size: clamp(25px, 2.55vw, 49px); */
+  font-size: 1.8rem;
   line-height: 1.04;
   letter-spacing: -0.03em;
   text-wrap: balance;

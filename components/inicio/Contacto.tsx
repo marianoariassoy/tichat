@@ -1,8 +1,8 @@
-import { CONTACTO } from '@/lib/textos';
-import { Puntos } from '../Comunes';
-import { Aparece, Titulo } from '../Movimiento';
-import Redes from '../Redes';
-import Formulario from './Formulario';
+import { CONTACTO } from "@/lib/textos";
+import { Puntos } from "../Comunes";
+import { Aparece, Titulo } from "../Movimiento";
+import Redes from "../Redes";
+import Formulario from "./Formulario";
 
 export default function Contacto() {
   return (
@@ -16,22 +16,30 @@ export default function Contacto() {
               <b>Tichat</b>
             </p>
             <p>
-              <b>Mail.</b> <a href={`mailto:${CONTACTO.mail}`}>{CONTACTO.mail}</a>
+              <b>Mail.</b>{" "}
+              <a href={`mailto:${CONTACTO.mail}`}>{CONTACTO.mail}</a>
             </p>
             <p>
-              <b>Cel.</b> <a href={`tel:${CONTACTO.cel.replaceAll(' ', '')}`}>{CONTACTO.cel}</a>
+              <b>Cel.</b>{" "}
+              <a href={`tel:${CONTACTO.cel.replaceAll(" ", "")}`}>
+                {CONTACTO.cel}
+              </a>
             </p>
             <p>
               <b>Cooperativa N’amel</b>
             </p>
             <p>
-              <a href={`https://${CONTACTO.tienda}`} target="_blank" rel="noopener">
+              <a
+                href={`https://${CONTACTO.tienda}`}
+                target="_blank"
+                rel="noopener"
+              >
                 {CONTACTO.tienda}
               </a>
             </p>
           </Aparece>
           <Aparece className="redes">
-            <b>Nuestras Redes</b>
+            <b className="mb-4 block">Nuestras Redes</b>
             <Redes />
           </Aparece>
         </div>

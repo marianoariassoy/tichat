@@ -1,6 +1,6 @@
-import { INNOVACION } from '@/lib/textos';
-import { Aparece, Fondo, Titulo } from '../Movimiento';
-import Onda from './Onda';
+import { INNOVACION } from "@/lib/textos";
+import { Aparece, Fondo, Titulo } from "../Movimiento";
+import Onda from "./Onda";
 
 export default function Innovacion() {
   return (

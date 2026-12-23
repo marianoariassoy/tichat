@@ -22,7 +22,7 @@
   padding: clamp(60px, 4.7vw, 90px) 0 clamp(50px, 4vw, 76px);
 }
 .inno .bg::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background: #1d1d1b;
@@ -32,7 +32,8 @@
   color: #fff;
 }
 .lead {
-  font-size: clamp(16px, 1.146vw, 22px);
+  /* font-size: clamp(16px, 1.146vw, 22px); */
+  font-size: 1rem;
   max-width: 51em;
   margin: 1em auto 0;
   text-wrap: balance;
@@ -100,13 +101,13 @@
   .onda li .d {
     left: var(--x);
     top: var(--y0);
-    width: 2.9%;
+    width: 2%;
     aspect-ratio: 1;
   }
   .onda li svg {
     left: var(--x);
     top: var(--yi);
-    width: 7.8%;
+    width: 5%;
     aspect-ratio: 1;
   }
   .onda li p {
@@ -114,9 +115,10 @@
     left: var(--x);
     width: 18.4%;
     margin-left: -9.2%;
-    font-size: clamp(12.5px, 0.94vw, 18px);
+    /* font-size: clamp(12.5px, 0.94vw, 18px); */
+    font-size: 0.9rem;
     line-height: 1.13;
-    text-align: justify;
+    /* text-align: justify; */
     hyphens: auto;
   }
   .onda li.ab p {
@@ -143,7 +145,7 @@
   }
   .onda ol::before,
   .onda ol::after {
-    content: '';
+    content: "";
     position: absolute;
     left: 15px;
     top: 14px;
