@@ -7,7 +7,7 @@
   padding-left: var(--g);
 }
 .duo .ph {
-  aspect-ratio: 922/619;
+  aspect-ratio: 922 / 619;
 }
 .duo hr {
   margin: clamp(18px, 1.9vw, 36px) 0 clamp(20px, 2.6vw, 50px);
@@ -24,15 +24,26 @@
   gap: clamp(30px, 3.4vw, 66px);
 }
 .duo.b .ph {
-  aspect-ratio: 962/648;
+  aspect-ratio: 962 / 648;
 }
 .duo.c {
   grid-template-columns: minmax(0, 1fr) minmax(0, 52.8vw);
   padding-block: clamp(50px, 6vw, 116px) 54px;
 }
 .duo.c .ph {
-  aspect-ratio: 1013/516;
+  aspect-ratio: 1013 / 516;
 }
+
+@media (max-width: 900px) {
+  .duo,
+  .duo.b,
+  .duo.c {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--g);
+    padding-left: var(--g); /* explícito para pisar .duo */
+  }
+}
+
 .modelo {
   text-align: center;
   padding-block: clamp(50px, 5.8vw, 112px) clamp(40px, 4vw, 78px);
@@ -47,10 +58,11 @@
 .modelo .p + .p {
   margin-top: 1.25em;
 }
+
 .foto-hilo {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 1920/1120;
+  aspect-ratio: 1920 / 1120;
   max-height: 1300px;
   width: 100%;
 }
@@ -64,9 +76,10 @@
 }
 @media (max-width: 700px) {
   .foto-hilo {
-    aspect-ratio: 1/1;
+    aspect-ratio: 1 / 1;
   }
 }
+
 .como {
   padding-block: clamp(56px, 7.2vw, 138px) 0;
   text-align: center;
@@ -99,7 +112,6 @@
 .pasos button {
   position: relative;
   z-index: 1;
-  /* width: clamp(54px, 7.25vw, 139px); */
   width: 5rem;
   aspect-ratio: 1;
   border-radius: 50%;
@@ -115,15 +127,17 @@
   height: 52%;
   fill: #fff;
 }
-.pasos button:hover {
+.pasos button:hover,
+.pasos button:focus-visible {
   transform: scale(1.06);
 }
-.pasos .on {
-  transform: scale(1.14) !important;
+.pasos button.on {
+  transform: scale(1.14);
   box-shadow:
     0 0 0 clamp(5px, 0.6vw, 11px) #fff,
     0 0 0 calc(clamp(5px, 0.6vw, 11px) + 2px) var(--c);
 }
+
 .paso-t {
   min-height: clamp(120px, 10vw, 180px);
   margin-top: clamp(40px, 6vw, 112px);
@@ -133,14 +147,12 @@
 }
 .paso-t h3 {
   font-weight: 700;
-  /* font-size: clamp(21px, 1.86vw, 36px); */
   font-size: 1.3rem;
   letter-spacing: -0.02em;
   line-height: 1.15;
   animation: sube 0.6s var(--ease);
 }
 .paso-t p {
-  /* font-size: clamp(16px, 1.2vw, 23px); */
   font-size: 1rem;
   max-width: 29em;
   margin-top: 0.9em;
@@ -150,4 +162,38 @@
 .pp {
   justify-content: center;
   margin-top: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pasos::after,
+  .pasos button {
+    transition: none;
+  }
+  .paso-t h3,
+  .paso-t p {
+    animation: none;
+  }
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.hilo-wrap,
+.equipo,
+.quienes {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.equipo img,
+.quienes img,
+img.on {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  min-width: 0;
 }

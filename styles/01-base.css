@@ -103,16 +103,16 @@ ul {
 }
 .t1 {
   font-weight: 800;
-  /* font-size: clamp(20px, 3.25vw, 50px); */
-  font-size: 2.5rem;
+  font-size: clamp(18px, 3vw, 40px);
+  /* font-size: 2.5rem; */
   line-height: 0.96;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 .t2 {
   font-weight: 800;
-  /* font-size: clamp(25px, 2.55vw, 49px); */
-  font-size: 1.8rem;
+  font-size: clamp(20px, 2.55vw, 35px);
+  /* font-size: 1.8rem; */
   line-height: 1.04;
   letter-spacing: -0.03em;
   text-wrap: balance;

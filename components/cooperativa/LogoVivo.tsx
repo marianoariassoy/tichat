@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useRef } from 'react';
-import { lim, quieto, useScroll } from '@/lib/movimiento';
+import { useRef } from "react";
+import { lim, quieto, useScroll } from "@/lib/movimiento";
 
 /** La N de N’amel con la foto adentro: crece apenas mientras se baja. */
 export default function LogoVivo() {
@@ -12,15 +12,27 @@ export default function LogoVivo() {
     if (quieto()) return;
     const r = caja.current!.getBoundingClientRect();
     const k = lim(-r.top / r.height);
-    logo.current!.style.setProperty('--z', String(1 + k * 0.35));
-    foto.current!.setAttribute('transform', `translate(0 ${(-k * 90).toFixed(1)})`);
+    logo.current!.style.setProperty("--z", String(1 + k * 0.35));
+    foto.current!.setAttribute(
+      "transform",
+      `translate(0 ${(-k * 90).toFixed(1)})`,
+    );
   });
   return (
     <section className="n-hero" ref={caja}>
       <h1 className="sr">Cooperativa N’amel</h1>
-      <svg id="nBig" ref={logo} viewBox="585 259 751 715" role="img" aria-label="N’amel">
+      <svg
+        id="nBig"
+        ref={logo}
+        viewBox="585 259 751 715"
+        role="img"
+        aria-label="N’amel"
+      >
         <clipPath id="nClip">
-          <use href="#nshape" transform="translate(585 259) scale(3.234 3.164)" />
+          <use
+            href="#nshape"
+            transform="translate(585 259) scale(3.234 3.164)"
+          />
         </clipPath>
         <g clipPath="url(#nClip)">
           <image

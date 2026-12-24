@@ -1,13 +1,16 @@
-import type { Metadata } from 'next';
-import LogoVivo from '@/components/cooperativa/LogoVivo';
-import Logros from '@/components/cooperativa/Logros';
-import TituloLogros from '@/components/cooperativa/TituloLogros';
-import { Fondo, Lectura } from '@/components/Movimiento';
-import Tira from '@/components/Tira';
-import { COOP } from '@/lib/datos';
-import { COOPERATIVA } from '@/lib/textos';
+import type { Metadata } from "next";
+import LogoVivo from "@/components/cooperativa/LogoVivo";
+import Logros from "@/components/cooperativa/Logros";
+import TituloLogros from "@/components/cooperativa/TituloLogros";
+import { Fondo, Lectura } from "@/components/Movimiento";
+import Tira from "@/components/Tira";
+import { COOP } from "@/lib/datos";
+import { COOPERATIVA } from "@/lib/textos";
 
-export const metadata: Metadata = { title: 'Cooperativa N’amel', description: COOPERATIVA.b };
+export const metadata: Metadata = {
+  title: "Cooperativa N’amel",
+  description: COOPERATIVA.b,
+};
 
 export default function Cooperativa() {
   return (

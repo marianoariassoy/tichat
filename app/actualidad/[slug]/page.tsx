@@ -1,13 +1,13 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import Enlace from '@/components/Enlace';
-import Img from '@/components/Img';
-import { Aparece } from '@/components/Movimiento';
-import BarraLectura from '@/components/nota/BarraLectura';
-import Compartir from '@/components/nota/Compartir';
-import Reproductor from '@/components/Reproductor';
-import Tira from '@/components/Tira';
-import { NOTAS, VIDEOS } from '@/lib/datos';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Enlace from "@/components/Enlace";
+import Img from "@/components/Img";
+import { Aparece } from "@/components/Movimiento";
+import BarraLectura from "@/components/nota/BarraLectura";
+import Compartir from "@/components/nota/Compartir";
+import Reproductor from "@/components/Reproductor";
+import Tira from "@/components/Tira";
+import { NOTAS, VIDEOS } from "@/lib/datos";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,7 +35,7 @@ export default async function PaginaNota(props: Props) {
         <div className="in hero-in">
           <div>
             <p className="fecha">{nota.f}</p>
-            <h1 className="t0">{nota.t}</h1>
+            <h1 className="font-bold text-3xl md:text-6xl">{nota.t}</h1>
             <p className="hero-p">{nota.b ?? nota.r}</p>
           </div>
           <Compartir titulo={nota.t} />
@@ -45,7 +45,7 @@ export default async function PaginaNota(props: Props) {
       <section className="nota-c">
         <article>
           {nota.c.map((p) =>
-            p.startsWith('## ') ? (
+            p.startsWith("## ") ? (
               <Aparece as="h2" key={p}>
                 {p.slice(3)}
               </Aparece>

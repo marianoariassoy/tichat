@@ -19,16 +19,17 @@ const Parrafos = ({
   p: string[];
   className?: string;
 }) =>
-  p.map((t) => (
-    <Aparece as="p" className={className} key={t}>
+  p.map((t, i) => (
+    <Aparece as="p" className={className} key={`${i}-${t.slice(0, 24)}`}>
       {t}
     </Aparece>
   ));
 
 export default function Programa() {
   const { chaco, modelo, innovacion, futuro } = PROGRAMA;
+
   return (
-    <main>
+    <main className="programa overflow-x-clip">
       <section className="hero pag">
         <div className="hero-bg">
           <Img foto="entrevista" sizes="100vw" className="on" inmediata />
@@ -44,13 +45,13 @@ export default function Programa() {
         </div>
       </section>
 
-      <section className="duo a" id="chaco">
-        <div className="duo-t">
+      <section className="duo a min-w-0" id="chaco">
+        <div className="duo-t min-w-0">
           <Titulo className="t2">{chaco.t}</Titulo>
           <Linea />
           <Parrafos p={chaco.p} />
         </div>
-        <Foto foto="recorrido" />
+        <Foto foto="recorrido" sizes="(max-width: 899px) 100vw, 55vw" />
       </section>
 
       <section className="modelo in" id="modelo">
@@ -59,12 +60,12 @@ export default function Programa() {
         <Parrafos p={modelo.p} />
       </section>
 
-      <div className="foto-hilo">
+      <div className="foto-hilo relative max-w-full overflow-clip">
         {/* recorte de mujer-monte.webp que coincide con el dibujo del hilo */}
         <Img
           foto="mujer-monte"
           archivo="hilo"
-          sizes="(max-width: 700px) 170vw, 100vw"
+          sizes="(max-width: 700px) 100vw, 100vw"
         />
         <svg
           viewBox="0 0 1920 1120"
@@ -80,9 +81,9 @@ export default function Programa() {
         </svg>
       </div>
 
-      <section className="duo b" id="innovacion-biocultural">
-        <Foto foto="fibra-verde" />
-        <div className="duo-t">
+      <section className="duo b min-w-0" id="innovacion-biocultural">
+        <Foto foto="fibra-verde" sizes="(max-width: 899px) 100vw, 55vw" />
+        <div className="duo-t min-w-0">
           <Titulo className="t2 verde">{innovacion.t}</Titulo>
           <Linea />
           <Parrafos p={innovacion.p} />
@@ -94,13 +95,13 @@ export default function Programa() {
         <Pasos />
       </section>
 
-      <section className="duo c" id="hacia-donde-vamos">
-        <div className="duo-t">
+      <section className="duo c min-w-0" id="hacia-donde-vamos">
+        <div className="duo-t min-w-0">
           <Titulo className="t2">{futuro.t}</Titulo>
           <Linea />
           <Parrafos p={futuro.p} />
         </div>
-        <Foto foto="charla" />
+        <Foto foto="charla" sizes="(max-width: 899px) 100vw, 55vw" />
       </section>
     </main>
   );
