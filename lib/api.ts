@@ -370,3 +370,97 @@ function normalizarNotaDetalle(item: unknown, idx: number): NotaDetalle {
         : null,
   };
 }
+
+export interface LogoColaboracion {
+  rol: string;
+  src: string;
+  alt: string;
+  ancho: number;
+}
+
+const LOGOS_FALLBACK: LogoColaboracion[] = [
+  {
+    rol: "Desarrollado por",
+    src: "/img/pronorte.svg",
+    alt: "Pronorte",
+    ancho: 175,
+  },
+  {
+    rol: "Financiado por",
+    src: "/img/cfi.svg",
+    alt: "Consejo Federal de Inversiones",
+    ancho: 219,
+  },
+  {
+    rol: "Partner en territorio",
+    src: "/img/alianza.png",
+    alt: "Alianza Wichi",
+    ancho: 165,
+  },
+  {
+    rol: "Investigación para innovación",
+    src: "/img/ucasal.png",
+    alt: "UCASAL, Universidad Católica de Salta",
+    ancho: 206,
+  },
+];
+
+function normalizarLogo(item: unknown, idx: number): LogoColaboracion | null {
+  if (!item || typeof item !== "object") return null;
+  const obj = item as Record<string, unknown>;
+
+  const srcRaw =
+    obj.src ?? obj.url ?? obj.image ?? obj.logo ?? obj.filename ?? "";
+  const src = typeof srcRaw === "string" ? srcRaw.trim() : "";
+  if (!src) return null;
+
+  const rol =
+    typeof obj.rol === "string" && obj.rol.trim()
+      ? obj.rol.trim()
+      : typeof obj.role === "string" && obj.role.trim()
+        ? obj.role.trim()
+        : `Colaborador ${idx + 1}`;
+
+  const alt =
+    typeof obj.alt === "string" && obj.alt.trim()
+      ? obj.alt.trim()
+      : typeof obj.title === "string" && obj.title.trim()
+        ? obj.title.trim()
+        : rol;
+
+  const anchoRaw = obj.ancho ?? obj.width ?? obj.w ?? 180;
+  const anchoNum = Number(anchoRaw);
+  const ancho = Number.isFinite(anchoNum) && anchoNum > 0 ? anchoNum : 180;
+
+  return { rol, src, alt, ancho };
+}
+
+export async function obtenerColaboracion(): Promise<LogoColaboracion[]> {
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
+  if (!baseUrl) return LOGOS_FALLBACK;
+
+  try {
+    const res = await fetch(`${baseUrl}/colaboracion`, { cache: "no-store" });
+    if (!res.ok) return LOGOS_FALLBACK;
+
+    const data: unknown = await res.json();
+    const lista = Array.isArray(data)
+      ? data
+      : data && typeof data === "object"
+        ? ((data as Record<string, unknown>).logos ??
+          (data as Record<string, unknown>).colaboracion ??
+          (data as Record<string, unknown>).items ??
+          (data as Record<string, unknown>).data)
+        : null;
+
+    if (!Array.isArray(lista)) return LOGOS_FALLBACK;
+
+    const normalizados = lista
+      .map(normalizarLogo)
+      .filter((x): x is LogoColaboracion => x !== null);
+
+    return normalizados.length > 0 ? normalizados : LOGOS_FALLBACK;
+  } catch {
+    return LOGOS_FALLBACK;
+  }
+}
