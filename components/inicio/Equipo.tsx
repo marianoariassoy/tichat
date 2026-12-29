@@ -2,17 +2,35 @@
 
 import type { CSSProperties } from "react";
 import { EQUIPO } from "@/lib/datos";
+import type { MiembroEquipo } from "@/lib/api";
 import { Flecha } from "../Comunes";
 import { Aparece } from "../Movimiento";
 
 type EquipoProps = {
+  items?: MiembroEquipo[];
   indice: number;
   onCambiarIndice: (nuevoIndice: number) => void;
 };
 
-export default function Equipo({ indice, onCambiarIndice }: EquipoProps) {
+const EQUIPO_FALLBACK: MiembroEquipo[] = EQUIPO.map(([nombre, rol], idx) => ({
+  id: idx + 1,
+  title: nombre ?? "",
+  text: rol ?? "",
+  image: null,
+  top: 0,
+}));
+
+export default function Equipo({
+  items,
+  indice,
+  onCambiarIndice,
+}: EquipoProps) {
+  const lista = items && items.length > 0 ? items : EQUIPO_FALLBACK;
+  const total = lista.length;
+
   const mover = (paso: number) => {
-    const siguiente = (indice + paso + EQUIPO.length) % EQUIPO.length;
+    if (total === 0) return;
+    const siguiente = (indice + paso + total) % total;
     onCambiarIndice(siguiente);
   };
 
@@ -22,16 +40,16 @@ export default function Equipo({ indice, onCambiarIndice }: EquipoProps) {
         Nuestro equipo
       </Aparece>
       <div className="team" style={{ "--i": indice } as CSSProperties}>
-        {EQUIPO.map(([nombre, rol], k) => (
+        {lista.map((integrante, k) => (
           <button
-            key={nombre}
+            key={integrante.id ?? `${integrante.title}-${k}`}
             type="button"
             className={k === indice ? "on" : undefined}
             aria-pressed={k === indice}
             onClick={() => onCambiarIndice(k)}
           >
-            <b>{nombre}</b>
-            <span>{rol}</span>
+            <b>{integrante.title}</b>
+            <span>{integrante.text}</span>
           </button>
         ))}
       </div>

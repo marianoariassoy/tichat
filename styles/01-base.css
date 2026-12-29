@@ -75,7 +75,8 @@ ul {
   outline-offset: 3px;
 }
 .in {
-  padding-inline: var(--g);
+  padding-inline: 3rem;
+  /* padding-inline: var(--g); */
 }
 .sr {
   position: absolute;

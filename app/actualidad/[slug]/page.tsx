@@ -7,16 +7,29 @@ import BarraLectura from "@/components/nota/BarraLectura";
 import Compartir from "@/components/nota/Compartir";
 import Reproductor from "@/components/Reproductor";
 import Tira from "@/components/Tira";
-import { NOTAS, VIDEOS } from "@/lib/datos";
+import {
+  obtenerNotaPorSlug,
+  obtenerNotasDetalle,
+  type NotaDetalle,
+} from "@/lib/api";
+
+export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export const dynamicParams = false;
-export const generateStaticParams = () => NOTAS.map(({ slug }) => ({ slug }));
+function esUrl(valor: string): boolean {
+  return (
+    valor.startsWith("http://") ||
+    valor.startsWith("https://") ||
+    valor.startsWith("/")
+  );
+}
 
-const buscarNota = async ({ params }: Props) => {
+const buscarNota = async ({ params }: Props): Promise<NotaDetalle> => {
   const { slug } = await params;
-  return NOTAS.find((n) => n.slug === slug) ?? notFound();
+  const nota = await obtenerNotaPorSlug(slug);
+  if (!nota) notFound();
+  return nota;
 };
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -25,12 +38,26 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function PaginaNota(props: Props) {
-  const nota = await buscarNota(props);
+  const [nota, todas] = await Promise.all([
+    buscarNota(props),
+    obtenerNotasDetalle(),
+  ]);
+
+  const otrasNotas = todas.filter((n) => n.slug !== nota.slug);
+  const videoObjeto =
+    nota.video && typeof nota.video === "object" ? nota.video : null;
+  const fotosValidas = nota.fotos.filter(Boolean);
+  const titulosFotos = fotosValidas.map((_, i) => `${nota.t} — ${i + 1}`);
+
   return (
     <main>
       <section className="hero pag nota-h">
         <div className="hero-bg">
-          <Img foto={nota.foto} sizes="100vw" className="on" inmediata />
+          {esUrl(nota.foto) ? (
+            <img src={nota.foto} alt={nota.t} className="on" sizes="100vw" />
+          ) : (
+            <Img foto={nota.foto} sizes="100vw" className="on" inmediata />
+          )}
         </div>
         <div className="in hero-in">
           <div>
@@ -44,21 +71,27 @@ export default async function PaginaNota(props: Props) {
 
       <section className="nota-c">
         <article>
-          {nota.c.map((p) =>
+          {nota.c.map((p, idx) =>
             p.startsWith("## ") ? (
-              <Aparece as="h2" key={p}>
+              <Aparece as="h2" key={`${idx}-${p.slice(0, 24)}`}>
                 {p.slice(3)}
               </Aparece>
             ) : (
-              <Aparece as="p" key={p}>
+              <Aparece as="p" key={`${idx}-${p.slice(0, 24)}`}>
                 {p}
               </Aparece>
             ),
           )}
         </article>
         <aside>
-          <Reproductor video={VIDEOS[nota.video]} />
-          <Tira fotos={nota.fotos} tipo="mini" />
+          {videoObjeto && <Reproductor video={videoObjeto as never} empezar />}
+          {fotosValidas.length > 0 && (
+            <Tira
+              fotos={fotosValidas as never}
+              tipo="mini"
+              titulos={titulosFotos}
+            />
+          )}
         </aside>
       </section>
 
@@ -66,9 +99,18 @@ export default async function PaginaNota(props: Props) {
         <p className="eye">Actualidad</p>
         <h2 className="t1">Novedades y noticias</h2>
         <div className="otras-g">
-          {NOTAS.filter((n) => n !== nota).map((n) => (
+          {otrasNotas.map((n) => (
             <Enlace key={n.slug} href={`/actualidad/${n.slug}`}>
-              <Img foto={n.foto} sizes="(max-width: 899px) 100vw, 50vw" />
+              {esUrl(n.foto) ? (
+                <img
+                  src={n.foto}
+                  alt={n.t}
+                  loading="lazy"
+                  sizes="(max-width: 899px) 100vw, 50vw"
+                />
+              ) : (
+                <Img foto={n.foto} sizes="(max-width: 899px) 100vw, 50vw" />
+              )}
               <time>{n.f}</time>
               <span className="t2">{n.t}</span>
             </Enlace>

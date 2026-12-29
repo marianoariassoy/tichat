@@ -1,22 +1,53 @@
 "use client";
 
-import { useState, type ComponentProps } from "react";
-import { EQUIPO } from "@/lib/datos";
+import { useEffect, useState } from "react";
+import { obtenerEquipo, type MiembroEquipo } from "@/lib/api";
 import { QUIENES } from "@/lib/textos";
 import { HILO_GRANDE } from "@/lib/trazos";
 import { Boton } from "../Comunes";
 import { Aparece, Foto, Titulo, Trazo } from "../Movimiento";
 import Equipo from "./Equipo";
-
-type FotoClave = ComponentProps<typeof Foto>["foto"];
-
-const FOTOS_EQUIPO: FotoClave[] = ["ronda", "taller", "ronda", "taller"];
+import Loader from "@/components/Loader";
 
 export default function Quienes() {
+  const [itemsEquipo, setItemsEquipo] = useState<MiembroEquipo[]>([]);
   const [indiceEquipo, setIndiceEquipo] = useState(0);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const fotoActual =
-    FOTOS_EQUIPO[indiceEquipo % FOTOS_EQUIPO.length] ?? "ronda";
+  useEffect(() => {
+    let activo = true;
+
+    async function cargarEquipo() {
+      setCargando(true);
+      setError(null);
+
+      try {
+        const datos = await obtenerEquipo();
+        if (!activo) return;
+        setItemsEquipo(datos);
+        setIndiceEquipo(0);
+      } catch {
+        if (!activo) return;
+        setError("No se pudo cargar el equipo.");
+        setItemsEquipo([]);
+      } finally {
+        if (activo) setCargando(false);
+      }
+    }
+
+    cargarEquipo();
+
+    return () => {
+      activo = false;
+    };
+  }, []);
+
+  const integranteActual =
+    itemsEquipo.length > 0
+      ? itemsEquipo[indiceEquipo % itemsEquipo.length]
+      : undefined;
+  const imagenActual = integranteActual?.image ?? null;
 
   return (
     <div className="hilo-wrap">
@@ -56,10 +87,33 @@ export default function Quienes() {
       </section>
 
       <section className="equipo in" id="equipo">
-        <Equipo indice={indiceEquipo} onCambiarIndice={setIndiceEquipo} />
-        <div>
-          <Foto key={indiceEquipo} foto={fotoActual} />
-        </div>
+        {cargando ? (
+          <Loader />
+        ) : error ? (
+          <p className="p">{error}</p>
+        ) : itemsEquipo.length === 0 ? (
+          <p className="p">No hay integrantes disponibles.</p>
+        ) : (
+          <>
+            <Equipo
+              items={itemsEquipo}
+              indice={indiceEquipo}
+              onCambiarIndice={setIndiceEquipo}
+            />
+            <div>
+              {imagenActual ? (
+                <img
+                  key={integranteActual?.id ?? indiceEquipo}
+                  src={imagenActual}
+                  alt={integranteActual?.title || "Integrante del equipo"}
+                  className="equipo-foto"
+                />
+              ) : (
+                <Foto key={indiceEquipo} foto="ronda" />
+              )}
+            </div>
+          </>
+        )}
       </section>
     </div>
   );
