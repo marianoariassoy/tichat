@@ -52,11 +52,19 @@ export default async function PaginaNota(props: Props) {
   return (
     <main>
       <section className="hero pag nota-h">
-        <div className="hero-bg">
+        <div className="hero-bg ">
           {esUrl(nota.foto) ? (
-            <img src={nota.foto} alt={nota.t} className="on" sizes="100vw" />
+            <img
+              src={nota.foto}
+              alt={nota.t}
+              className=" h-full w-full object-cover"
+            />
           ) : (
-            <Img foto={nota.foto} sizes="100vw" className="on" inmediata />
+            <img
+              src={nota.foto}
+              alt={nota.t}
+              className=" w-full h-full object-cover"
+            />
           )}
         </div>
         <div className="in hero-in">

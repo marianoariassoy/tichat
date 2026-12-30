@@ -73,7 +73,7 @@ label span {
   transform-origin: 0 50%;
   transition: 0.3s var(--ease);
   pointer-events: none;
-  font-size: clamp(16px, 1.25vw, 24px);
+  font-size: clamp(16px, 1.2vw, 20px);
 }
 label.ta span {
   top: 1.9em;
